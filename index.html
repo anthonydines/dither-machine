@@ -206,6 +206,7 @@ function loadFile(f){
   n.src=u;
 }
 const fi=document.getElementById("file");
+fi.onchange=()=>loadFile(fi.files[0]);
 stage.ondragover=e=>e.preventDefault();
 stage.ondrop=e=>{e.preventDefault();loadFile(e.dataTransfer.files[0])};
 const im=new Image();im.onload=()=>{img=im;srcW=im.width;srcH=im.height;render()};im.src=IMG_SRC;
